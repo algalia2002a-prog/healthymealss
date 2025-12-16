@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title data-i18n="app_name">Healthy Life</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet" />
+
+<style>
+  /* ===== الأساس ===== */
+  body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(140deg, #B9FBC0, #C8B6FF);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+  }
+
+  /* ===== الغيوم في الخلفية ===== */
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background:
+      url("cloud.png") no-repeat 10% 20%,
+      url("cloud.png") no-repeat 80% 25%,
+      url("cloud.png") no-repeat 30% 75%,
+      url("cloud.png") no-repeat 70% 85%;
+    background-size: 220px, 180px, 260px, 200px;
+    opacity: 0.65;
+    z-index: -1;
+  }
+
+  /* ===== صندوق شاشة البداية ===== */
+  .splash-box {
+    background: rgba(255, 255, 255, 0.95);
+    padding: 40px 30px;
+    border-radius: 28px;
+    width: 90%;
+    max-width: 420px;
+    text-align: center;
+    box-shadow: 0 0 30px rgba(0, 0, 0, 0.15);
+    animation: fadeIn 1.2s ease;
+  }
+
+  /* ===== منطقة الشعار ===== */
+  .logo-space {
+    margin-bottom: 20px;
+  }
+
+  .logo-space img {
+    width: 150px;
+    max-width: 100%;
+  }
+
+  /* ===== النصوص ===== */
+  h1 {
+    color: #5a3ea0;
+    margin-bottom: 10px;
+  }
+
+  p {
+    color: #555;
+    margin-bottom: 30px;
+  }
+
+  /* ===== الأزرار ===== */
+  .btn {
+    display: block;
+    width: 100%;
+    padding: 12px;
+    margin: 10px 0;
+    border: none;
+    border-radius: 22px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .primary {
+    background: #8A7FFF;
+    color: #fff;
+  }
+
+  .secondary {
+    background: #B9FBC0;
+    color: #333;
+  }
+
+  /* ===== زر اللغة ===== */
+  .lang {
+    position: fixed;
+    top: 16px;
+    right: 16px;
+    z-index: 1002;
+  }
+
+  .lang button {
+    background: #8A7FFF;
+    border: none;
+    color: #fff;
+    padding: 8px 14px;
+    border-radius: 6px;
+    margin-left: 6px;
+    cursor: pointer;
+  }
+
+  /* ===== القائمة الجانبية ===== */
+  .sidebar-toggle {
+    position: fixed;
+    top: 16px;
+    left: 16px;
+    background: #8A7FFF;
+    color: #fff;
+    border: none;
+    padding: 10px 14px;
+    border-radius: 8px;
+    cursor: pointer;
+    z-index: 1003;
+    transition: background 0.3s;
+  }
+  .sidebar-toggle:hover {
+    background: #6A5CF7;
+  }
+
+  .sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 0;
+    height: 100%;
+    background: #7F67FF;
+    overflow-x: hidden;
+    overflow-y: auto; /* يسمح بالتمرير لو القائمة طويلة */
+    transition: width 0.3s ease;
+    padding-top: 60px;
+    z-index: 1001;
+    box-sizing: border-box;
+  }
+
+  .sidebar.open {
+    width: 260px;
+  }
+
+  .sidebar a {
+    display: block;
+    padding: 15px 30px;
+    color: #fff;
+    text-decoration: none;
+    font-size: 17px;
+    transition: background 0.3s;
+  }
+
+  .sidebar a:hover {
+    background: #6A5CF7;
+  }
+
+  .close-btn {
+    position: absolute;
+    top: 10px;
+    right: 18px;
+    font-size: 28px;
+    cursor: pointer;
+    color: #fff;
+    user-select: none;
+  }
+
+  /* ===== أنيميشن ظهور الصندوق ===== */
+  @keyframes fadeIn {
+    from {
+      opacity: 0;
+      transform: translateY(20px)
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0)
+    }
+  }
+</style>
+</head>
+
+<body>
+
+<!-- زر القائمة الجانبية -->
+<button class="sidebar-toggle" onclick="openNav()">☰</button>
+
+<!-- القائمة الجانبية -->
+<div class="sidebar" id="sidebar">
+  <span class="close-btn" onclick="closeNav()">&times;</span>
+  <a href="index.html" data-i18n="splash">شاشة البداية</a>
+  <a href="register.html" data-i18n="register">إنشاء حساب</a>
+  <a href="home.html" data-i18n="home">الرئيسية</a>
+  <a href="about.html" data-i18n="about">حول التطبيق</a>
+  <a href="recipes.html" data-i18n="recipes">وصفات صحية</a>
+  <a href="ready-meals.html" data-i18n="ready_meals">وجبات جاهزة</a>
+  <a href="subscriptions.html" data-i18n="subscriptions">الاشتراك</a>
+  <a href="cart.html" data-i18n="cart">السلة</a>
+  <a href="calories.html" data-i18n="calories">حساب السعرات</a>
+  <a href="shopping-list.html" data-i18n="shopping_list">قائمة التسوق</a>
+  <a href="consultation.html" data-i18n="consultation">استشارات غذائية</a>
+  <a href="contact.html" data-i18n="contact">تواصل معنا</a>
+  <a href="reviews.html" data-i18n="reviews">الآراء</a>
+  <a href="services.html" data-i18n="services">خدمتنا</a>
+  <a href="settings.html" data-i18n="settings">الإعدادات</a>
+</div>
+
+<!-- زر اختيار اللغة -->
+<div class="lang">
+  <button onclick="setLang('ar')">العربية</button>
+  <button onclick="setLang('en')">English</button>
+</div>
+
+<!-- صندوق شاشة البداية -->
+<div class="splash-box">
+
+  <!-- الشعار -->
+  <div class="logo-space">
+    <img src="logo.png" alt="Healthy Life Logo" />
+  </div>
+
+  <h1 data-i18n="welcome">مرحباً بك</h1>
+  <p data-i18n="desc">رحلتك نحو نمط حياة صحي تبدأ من هنا</p>
+
+  <button class="btn primary" onclick="location.href='login.html'" data-i18n="create">
+    إنشاء حساب
+  </button>
+
+  <button class="btn secondary" onclick="location.href='home.html'" data-i18n="home">
+    الدخول للرئيسية
+  </button>
+</div>
+
+<script>
+  function openNav() {
+    document.getElementById("sidebar").classList.add("open");
+  }
+
+  function closeNav() {
+    document.getElementById("sidebar").classList.remove("open");
+  }
+
+  const t = {
+    ar: {
+      app_name: "الحياة الصحية",
+      splash: "شاشة البداية",
+      register: "إنشاء حساب",
+      home: "الرئيسية",
+      about: "حول التطبيق",
+      recipes: "وصفات صحية",
+      ready_meals: "وجبات جاهزة",
+      subscriptions: "الاشتراك",
+      cart: "السلة",
+      calories: "حساب السعرات",
+      shopping_list: "قائمة التسوق",
+      consultation: "استشارات غذائية",
+      contact: "تواصل معنا",
+      reviews: "الآراء",
+      services: "خدمتنا",
+      settings: "الإعدادات",
+      welcome: "مرحباً بك",
+      desc: "رحلتك نحو نمط حياة صحي تبدأ من هنا",
+      create: "إنشاء حساب",
+      home_btn: "الدخول للرئيسية"
+    },
+    en: {
+      app_name: "Healthy Life",
+      splash: "Splash Screen",
+      register: "Create Account",
+      home: "Home",
+      about: "About App",
+      recipes: "Healthy Recipes",
+      ready_meals: "Ready Meals",
+      subscriptions: "Subscriptions",
+      cart: "Cart",
+      calories: "Calories Calculator",
+      shopping_list: "Shopping List",
+      consultation: "Nutrition Consultation",
+      contact: "Contact Us",
+      reviews: "Reviews",
+      services: "Our Services",
+      settings: "Settings",
+      welcome: "Welcome",
+      desc: "Your journey to a healthy lifestyle starts here",
+      create: "Create Account",
+      home_btn: "Go to Home"
+    }
+  };
+
+  function setLang(l) {
+    document.documentElement.lang = l;
+    document.documentElement.dir = l === "ar" ? "rtl" : "ltr";
+
+    document.querySelectorAll("[data-i18n]").forEach((e) => {
+      // استخدم مفتاح home_btn للنص الخاص بزر الدخول لتجنب التكرار
+      if (e.dataset.i18n === "home") {
+        e.textContent = t[l]["home_btn"];
+      } else {
+        e.textContent = t[l][e.dataset.i18n];
+      }
+    });
+  }
+
+  setLang("ar");
+</script>
+
+</body>
+</html>

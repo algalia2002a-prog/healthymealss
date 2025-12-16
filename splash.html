@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title data-i18n="app_name">Healthy Life</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+/* ===== الأساس ===== */
+body{
+  margin:0;
+  min-height:100vh;
+  font-family:'Poppins',sans-serif;
+  background:linear-gradient(140deg,#B9FBC0,#C8B6FF);
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  overflow:hidden;
+}
+
+/* ===== الغيوم ===== */
+body::before{
+  content:"";
+  position:fixed;
+  inset:0;
+  background:
+    url("cloud.png") no-repeat 10% 20%,
+    url("cloud.png") no-repeat 80% 25%,
+    url("cloud.png") no-repeat 30% 75%,
+    url("cloud.png") no-repeat 70% 85%;
+  background-size:220px,180px,260px,200px;
+  opacity:0.15;
+  z-index:-1;
+}
+
+/* ===== الصندوق ===== */
+.splash-box{
+  background:rgba(255,255,255,0.95);
+  padding:40px 30px;
+  border-radius:28px;
+  width:90%;
+  max-width:420px;
+  text-align:center;
+  box-shadow:0 0 30px rgba(0,0,0,0.15);
+  animation:fadeIn 1.2s ease;
+}
+
+/* ===== مكان الشعار ===== */
+.logo-space{
+  margin-bottom:20px;
+}
+
+.logo-space img{
+  width:150px;
+  max-width:100%;
+}
+
+/* ===== النص ===== */
+h1{
+  color:#5a3ea0;
+  margin-bottom:10px;
+}
+
+p{
+  color:#555;
+  margin-bottom:30px;
+}
+
+/* ===== الأزرار ===== */
+.btn{
+  display:block;
+  width:100%;
+  padding:12px;
+  margin:10px 0;
+  border:none;
+  border-radius:22px;
+  font-size:1rem;
+  font-weight:600;
+  cursor:pointer;
+}
+
+.primary{
+  background:#8A7FFF;
+  color:#fff;
+}
+
+.secondary{
+  background:#B9FBC0;
+  color:#333;
+}
+
+/* ===== اللغة ===== */
+.lang{
+  position:fixed;
+  top:16px;
+  right:16px;
+}
+
+.lang button{
+  background:#8A7FFF;
+  border:none;
+  color:#fff;
+  padding:8px 14px;
+  border-radius:6px;
+  margin-left:6px;
+  cursor:pointer;
+}
+
+/* ===== أنيميشن ===== */
+@keyframes fadeIn{
+  from{opacity:0;transform:translateY(20px)}
+  to{opacity:1;transform:translateY(0)}
+}
+</style>
+</head>
+
+<body>
+
+<!-- زر اللغة -->
+<div class="lang">
+  <button onclick="setLang('ar')">العربية</button>
+  <button onclick="setLang('en')">English</button>
+</div>
+
+<div class="splash-box">
+
+  <!-- 🔴 الشعار -->
+  <div class="logo-space">
+    <img src="logo.png" alt="Healthy Life Logo" title="Healthy Life">
+  </div>
+
+  <h1 data-i18n="welcome">مرحباً بك</h1>
+  <p data-i18n="desc">رحلتك نحو نمط حياة صحي تبدأ من هنا</p>
+
+  <button class="btn primary" onclick="location.href='login.html'" data-i18n="create">
+    إنشاء حساب
+  </button>
+
+  <button class="btn secondary" onclick="location.href='home.html'" data-i18n="home">
+    الدخول للرئيسية
+  </button>
+
+</div>
+
+<script>
+const t={
+ar:{
+app_name:"Healthy Life",
+welcome:"مرحباً بك",
+desc:"رحلتك نحو نمط حياة صحي تبدأ من هنا",
+create:"إنشاء حساب",
+home:"الدخول للرئيسية"
+},
+en:{
+app_name:"Healthy Life",
+welcome:"Welcome",
+desc:"Your journey to a healthy lifestyle starts here",
+create:"Create Account",
+home:"Go to Home"
+}
+};
+
+function setLang(l){
+document.documentElement.lang=l;
+document.documentElement.dir=l==="ar"?"rtl":"ltr";
+document.querySelectorAll("[data-i18n]").forEach(e=>{
+e.textContent=t[l][e.dataset.i18n];
+});
+}
+setLang("ar");
+</script>
+
+</body>
+</html>

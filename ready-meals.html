@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title data-i18n="ready_meals">الوجبات الجاهزة</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet" />
+
+<style>
+  body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(140deg, #C8B6FF, #B9FBC0);
+    overflow-x: hidden;
+    position: relative;
+  }
+  /* تأثير الغيوم في الخلفية */
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background:
+      url("cloud.png") no-repeat 10% 20%,
+      url("cloud.png") no-repeat 80% 25%,
+      url("cloud.png") no-repeat 30% 75%,
+      url("cloud.png") no-repeat 70% 85%;
+    background-size: 220px, 180px, 260px, 200px;
+    opacity: 0.35;
+    z-index: -1;
+  }
+  .container {
+    max-width: 900px;
+    background: #fff;
+    border-radius: 22px;
+    box-shadow: 0 0 25px rgba(0,0,0,0.15);
+    margin: 80px auto 40px;
+    padding: 30px;
+    position: relative;
+    z-index: 1;
+  }
+  h1 {
+    text-align: center;
+    color: #5a3ea0;
+    margin-bottom: 30px;
+  }
+  h2 {
+    margin-top: 35px;
+    color: #4b338f;
+    border-bottom: 3px solid #8A7FFF;
+    padding-bottom: 6px;
+  }
+  .meals {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+    justify-content: center;
+    margin-top: 20px;
+  }
+  .card {
+    width: 260px;
+    background: #fafafa;
+    border-radius: 16px;
+    box-shadow: 0 0 15px rgba(0,0,0,0.1);
+    padding: 15px;
+    text-align: center;
+    transition: transform 0.3s ease;
+  }
+  .card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.15);
+  }
+  .card img {
+    width: 100%;
+    height: 150px;
+    object-fit: cover;
+    border-radius: 12px;
+    margin-bottom: 10px;
+  }
+  .card h3 {
+    color: #4b338f;
+    font-size: 1.1rem;
+  }
+  .card p {
+    margin: 6px 0 15px;
+  }
+  .order-btn {
+    background: #8A7FFF;
+    color: #fff;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 20px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: background 0.3s ease;
+    margin: 5px 0;
+  }
+  .order-btn:hover {
+    background: #6A5CF7;
+  }
+  /* sidebar */
+  .sidebar-toggle {
+    position: fixed;
+    top: 16px;
+    left: 16px;
+    background: #8A7FFF;
+    color: #fff;
+    border: none;
+    padding: 10px;
+    border-radius: 8px;
+    z-index: 1003;
+    cursor: pointer;
+  }
+  .sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 0;
+    height: 100%;
+    background: #7F67FF;
+    overflow-x: hidden;
+    overflow-y: auto; /* لتمرير المحتوى إذا زاد */
+    transition: width 0.3s ease;
+    padding-top: 60px;
+    z-index: 1002;
+    box-sizing: border-box;
+  }
+  .sidebar a {
+    display: block;
+    color: white;
+    padding: 15px 30px;
+    text-decoration: none;
+    font-weight: 500;
+    transition: background 0.3s ease;
+  }
+  .sidebar a:hover {
+    background: #6A5CF7;
+  }
+  .close-btn {
+    position: absolute;
+    top: 10px;
+    right: 18px;
+    font-size: 28px;
+    cursor: pointer;
+    color: #fff;
+  }
+  /* language */
+  .lang {
+    position: fixed;
+    top: 16px;
+    right: 16px;
+    z-index: 1004;
+  }
+  .lang button {
+    background: #8A7FFF;
+    border: none;
+    color: #fff;
+    padding: 8px 14px;
+    border-radius: 6px;
+    margin-left: 6px;
+    cursor: pointer;
+    font-weight: 600;
+  }
+</style>
+</head>
+
+<body>
+
+<button class="sidebar-toggle" onclick="openNav()">☰</button>
+
+<!-- القائمة الجانبية -->
+<div class="sidebar" id="sidebar">
+  <span class="close-btn" onclick="closeNav()">&times;</span>
+  <a href="index.html" data-i18n="splash">شاشة البداية</a>
+  <a href="register.html" data-i18n="register">إنشاء حساب</a>
+  <a href="home.html" data-i18n="home">الرئيسية</a>
+  <a href="about.html" data-i18n="about">حول التطبيق</a>
+  <a href="recipes.html" data-i18n="recipes">وصفات صحية</a>
+  <a href="ready-meals.html" data-i18n="ready_meals">وجبات جاهزة</a>
+  <a href="subscriptions.html" data-i18n="subscriptions">الاشتراك</a>
+  <a href="cart.html" data-i18n="cart">السلة</a>
+  <a href="calories.html" data-i18n="calories">حساب السعرات</a>
+  <a href="shopping-list.html" data-i18n="shopping_list">قائمة التسوق</a>
+  <a href="consultation.html" data-i18n="consultation">استشارات غذائية</a>
+  <a href="contact.html" data-i18n="contact">تواصل معنا</a>
+  <a href="reviews.html" data-i18n="reviews">الآراء</a>
+  <a href="services.html" data-i18n="services">خدمتنا</a>
+  <a href="settings.html" data-i18n="settings">الإعدادات</a>
+</div>
+
+<!-- اختيار اللغة -->
+<div class="lang">
+  <button onclick="setLang('ar')">العربية</button>
+  <button onclick="setLang('en')">English</button>
+</div>
+
+<div class="container">
+  <h1 data-i18n="ready_meals">الوجبات الجاهزة</h1>
+
+  <h2 data-i18n="breakfast">الفطور</h2>
+  <div class="meals">
+    <div class="card">
+      <img src="زبادي.jpg" alt="" />
+      <h3 data-i18n="b1">زبادي يوناني مع فواكه</h3>
+      <p data-i18n="cal">السعرات: 280</p>
+      <button class="order-btn" onclick="addMealToCart('زبادي يوناني مع فواكه', 280, 5.0)" data-i18n="add_to_cart">إضافة للسلة</button>
+    </div>
+
+    <div class="card">
+      <img src="اومليت.jpg" alt="" />
+      <h3 data-i18n="b2">أومليت مع سبانخ</h3>
+      <p data-i18n="cal2">السعرات: 320</p>
+      <button class="order-btn" onclick="addMealToCart('أومليت مع سبانخ', 320, 4.5)" data-i18n="add_to_cart">إضافة للسلة</button>
+    </div>
+  </div>
+
+  <h2 data-i18n="lunch">الغداء</h2>
+  <div class="meals">
+    <div class="card">
+      <img src="ارز.jpg" alt="" />
+      <h3 data-i18n="l1">صدر دجاج مشوي مع خضار وأرز</h3>
+      <p data-i18n="cal3">السعرات: 550</p>
+      <button class="order-btn" onclick="addMealToCart('صدر دجاج مشوي مع خضار وأرز', 550, 7.0)" data-i18n="add_to_cart">إضافة للسلة</button>
+    </div>
+
+    <div class="card">
+      <img src="تونة.jpg" alt="" />
+      <h3 data-i18n="l2">سلطة تونة وأفوكادو</h3>
+      <p data-i18n="cal4">السعرات: 480</p>
+      <button class="order-btn" onclick="addMealToCart('سلطة تونة وأفوكادو', 480, 6.5)" data-i18n="add_to_cart">إضافة للسلة</button>
+    </div>
+  </div>
+
+  <h2 data-i18n="dinner">العشاء</h2>
+  <div class="meals">
+    <div class="card">
+      <img src="عدس.jpg" alt="" />
+      <h3 data-i18n="d1">شوربة عدس مع خبز محمص</h3>
+      <p data-i18n="cal5">السعرات: 400</p>
+      <button class="order-btn" onclick="addMealToCart('شوربة عدس مع خبز محمص', 400, 3.0)" data-i18n="add_to_cart">إضافة للسلة</button>
+    </div>
+
+    <div class="card">
+      <img src="كينوا.jpg" alt="" />
+      <h3 data-i18n="d2">سلطة كينوا</h3>
+      <p data-i18n="cal6">السعرات: 430</p>
+      <button class="order-btn" onclick="addMealToCart('سلطة كينوا', 430, 5.5)" data-i18n="add_to_cart">إضافة للسلة</button>
+    </div>
+  </div>
+
+  <h2 data-i18n="desserts">الحلويات</h2>
+  <div class="meals">
+    <div class="card">
+      <img src="تمر.jpg" alt="" />
+      <h3 data-i18n="ds1">كيك التمر</h3>
+      <p data-i18n="cal7">السعرات: 350</p>
+      <button class="order-btn" onclick="addMealToCart('كيك التمر', 350, 4.0)" data-i18n="add_to_cart">إضافة للسلة</button>
+    </div>
+
+    <div class="card">
+      <img src="بودينيغ.jpg" alt="" />
+      <h3 data-i18n="ds2">بودينغ الشيا</h3>
+      <p data-i18n="cal8">السعرات: 300</p>
+      <button class="order-btn" onclick="addMealToCart('بودينغ الشيا', 300, 3.5)" data-i18n="add_to_cart">إضافة للسلة</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  const sidebar = document.getElementById("sidebar");
+
+  function openNav() {
+    sidebar.style.width = "260px";
+  }
+
+  function closeNav() {
+    sidebar.style.width = "0";
+  }
+
+  const t = {
+    ar: {
+      splash: "شاشة البداية",
+      register: "إنشاء حساب",
+      home: "الرئيسية",
+      about: "حول التطبيق",
+      recipes: "وصفات صحية",
+      ready_meals: "الوجبات الجاهزة",
+      subscriptions: "الاشتراك",
+      cart: "السلة",
+      calories: "حساب السعرات",
+      shopping_list: "قائمة التسوق",
+      consultation: "استشارات غذائية",
+      contact: "تواصل معنا",
+      reviews: "الآراء",
+      services: "خدمتنا",
+      settings: "الإعدادات",
+      breakfast: "الفطور",
+      lunch: "الغداء",
+      dinner: "العشاء",
+      desserts: "الحلويات",
+      order: "اطلب الآن",
+      add_to_cart: "إضافة للسلة",
+      b1: "زبادي يوناني مع فواكه",
+      b2: "أومليت مع سبانخ",
+      l1: "صدر دجاج مشوي مع خضار وأرز",
+      l2: "سلطة تونة وأفوكادو",
+      d1: "شوربة عدس مع خبز محمص",
+      d2: "سلطة كينوا",
+      ds1: "كيك التمر",
+      ds2: "بودينغ الشيا",
+      cal: "السعرات: 280",
+      cal2: "السعرات: 320",
+      cal3: "السعرات: 550",
+      cal4: "السعرات: 480",
+      cal5: "السعرات: 400",
+      cal6: "السعرات: 430",
+      cal7: "السعرات: 350",
+      cal8: "السعرات: 300"
+    },
+    en: {
+      splash: "Splash Screen",
+      register: "Create Account",
+      home: "Home",
+      about: "About App",
+      recipes: "Healthy Recipes",
+      ready_meals: "Ready Meals",
+      subscriptions: "Subscriptions",
+      cart: "Cart",
+      calories: "Calories Calculator",
+      shopping_list: "Shopping List",
+      consultation: "Nutrition Consultation",
+      contact: "Contact Us",
+      reviews: "Reviews",
+      services: "Our Services",
+      settings: "Settings",
+      breakfast: "Breakfast",
+      lunch: "Lunch",
+      dinner: "Dinner",
+      desserts: "Desserts",
+      order: "Order Now",
+      add_to_cart: "Add to Cart",
+      b1: "Greek Yogurt with Fruits",
+      b2: "Omelette with Spinach",
+      l1: "Grilled Chicken with Rice",
+      l2: "Tuna Avocado Salad",
+      d1: "Lentil Soup with Toast",
+      d2: "Quinoa Salad",
+      ds1: "Date Cake",
+      ds2: "Chia Pudding",
+      cal: "Calories: 280",
+      cal2: "Calories: 320",
+      cal3: "Calories: 550",
+      cal4: "Calories: 480",
+      cal5: "Calories: 400",
+      cal6: "Calories: 430",
+      cal7: "Calories: 350",
+      cal8: "Calories: 300"
+    }
+  };
+
+  function setLang(l) {
+    document.documentElement.lang = l;
+    document.documentElement.dir = l === "ar" ? "rtl" : "ltr";
+    document.querySelectorAll("[data-i18n]").forEach(e => {
+      e.textContent = t[l][e.dataset.i18n];
+    });
+  }
+
+  // إضافة الوجبة إلى السلة في localStorage
+  function addMealToCart(name, calories, price) {
+    let cart = JSON.parse(localStorage.getItem('cart')) || [];
+    // تحقق هل الوجبة موجودة مسبقاً، لو موجودة نزود الكمية
+    const existingMealIndex = cart.findIndex(item => item.name === name);
+    if (existingMealIndex > -1) {
+      cart[existingMealIndex].quantity += 1;
+    } else {
+      cart.push({ name, calories, price, quantity: 1 });
+    }
+    localStorage.setItem('cart', JSON.stringify(cart));
+    alert(`${name} ${document.documentElement.lang === "ar" ? "تمت إضافتها للسلة" : "added to cart"}`);
+  }
+
+  setLang("ar");
+</script>
+
+</body>
+</html>

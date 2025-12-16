@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title data-i18n="shopping_list">قائمة التسوق</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet" />
+
+<style>
+  /* ===============================
+     Global Styles & Background Clouds
+  ================================== */
+  body {
+    font-family: 'Poppins', sans-serif;
+    margin: 0;
+    min-height: 100vh;
+    background: linear-gradient(135deg, #B9FBC0, #C8B6FF);
+    overflow-x: hidden;
+    position: relative;
+    padding: 20px;
+  }
+  /* الغيوم الشفافة */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background:
+    url("cloud.png") no-repeat 10% 20%,
+    url("cloud.png") no-repeat 80% 25%,
+    url("cloud.png") no-repeat 30% 75%,
+    url("cloud.png") no-repeat 70% 85%;
+  background-size: 220px, 180px, 260px, 200px;
+  opacity: 0.65;
+  z-index: -1;
+  }
+
+  /* ===============================
+     Sidebar Styles
+  ================================== */
+  .sidebar-toggle {
+    position: fixed;
+    top: 16px;
+    left: 16px;
+    background: #8A7FFF;
+    color: white;
+    border: none;
+    padding: 10px 14px;
+    border-radius: 8px;
+    cursor: pointer;
+    z-index: 1001;
+    font-weight: 600;
+  }
+  .sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 0;
+    height: 100vh;
+    background: #7F67FF;
+    overflow-x: hidden;
+    overflow-y: auto;
+    transition: width 0.3s ease;
+    padding-top: 60px;
+    box-sizing: border-box;
+    z-index: 1000;
+  }
+  .sidebar.open {
+    width: 260px;
+  }
+  .close-btn {
+    position: absolute;
+    top: 10px;
+    right: 18px;
+    font-size: 28px;
+    cursor: pointer;
+    color: white;
+  }
+  .sidebar a {
+    display: block;
+    color: white;
+    text-decoration: none;
+    padding: 15px 30px;
+    font-weight: 500;
+    transition: background 0.3s ease;
+  }
+  .sidebar a:hover {
+    background: #6A5CF7;
+  }
+
+  /* ===============================
+     Main Content Styles
+  ================================== */
+  .content {
+    padding: 30px;
+    margin-left: 0;
+    transition: margin-left 0.3s ease;
+    max-width: 700px;
+    margin: 60px auto 0 auto;
+    background: rgba(255,255,255,0.95);
+    border-radius: 16px;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+    text-align: center;
+  }
+  .content.shift {
+    margin-left: 260px;
+  }
+  h1 {
+    color: #5a3ea0;
+    margin-bottom: 25px;
+  }
+
+  /* ===============================
+     Table Styles
+  ================================== */
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    border-radius: 10px;
+    overflow: hidden;
+    table-layout: fixed;
+  }
+  th, td {
+    padding: 12px;
+    border-bottom: 1px solid #ddd;
+    text-align: center;
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+  }
+  th {
+    background: #8A7FFF;
+    color: white;
+  }
+  th:nth-child(1), td:nth-child(1) {
+    width: 40%; /* اسم المنتج */
+  }
+  th:nth-child(2), td:nth-child(2) {
+    width: 25%; /* الكمية */
+  }
+  th:nth-child(3), td:nth-child(3) {
+    width: 20%; /* ملاحظات */
+  }
+  th:nth-child(4), td:nth-child(4) {
+    width: 15%; /* حذف */
+  }
+
+  /* ===============================
+     Buttons
+  ================================== */
+  button.delete-btn {
+    background: #8A7FFF;
+    color: white;
+    border: none;
+    padding: 6px 14px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: background 0.3s ease;
+  }
+  button.delete-btn:hover {
+    background: #6A5CF7;
+  }
+  form button {
+    background: #8A7FFF;
+    color: white;
+    border: none;
+    padding: 10px 22px;
+    border-radius: 25px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.3s ease;
+  }
+  form button:hover {
+    background: #6A5CF7;
+  }
+
+  /* ===============================
+     Form Inputs
+  ================================== */
+  form {
+    margin-bottom: 20px;
+    text-align: right;
+  }
+  form input[type="text"] {
+    width: 30%;
+    padding: 8px 10px;
+    border-radius: 8px;
+    border: 1.5px solid #8A7FFF;
+    margin-left: 15px;
+    font-size: 15px;
+  }
+  form input[type="text"]:focus {
+    border-color: #6A5CF7;
+    outline: none;
+  }
+
+  /* ===============================
+     Language Switcher
+  ================================== */
+  .lang {
+    position: fixed;
+    top: 16px;
+    right: 16px;
+    z-index: 1002;
+  }
+  .lang button {
+    background: #8A7FFF;
+    border: none;
+    color: #fff;
+    padding: 8px 14px;
+    border-radius: 6px;
+    margin-left: 6px;
+    cursor: pointer;
+    font-weight: 600;
+  }
+</style>
+</head>
+<body>
+
+<button class="sidebar-toggle" onclick="openNav()">☰</button>
+
+<div class="sidebar" id="sidebar">
+  <span class="close-btn" onclick="closeNav()">&times;</span>
+  <a href="index.html" data-i18n="splash">شاشة البداية</a>
+  <a href="register.html" data-i18n="register">إنشاء حساب</a>
+  <a href="home.html" data-i18n="home">الرئيسية</a>
+  <a href="about.html" data-i18n="about">حول التطبيق</a>
+  <a href="recipes.html" data-i18n="recipes">وصفات صحية</a>
+  <a href="ready-meals.html" data-i18n="ready_meals">وجبات جاهزة</a>
+  <a href="subscriptions.html" data-i18n="subscriptions">الاشتراك</a>
+  <a href="cart.html" data-i18n="cart">السلة</a>
+  <a href="calories.html" data-i18n="calories">حساب السعرات</a>
+  <a href="shopping-list.html" data-i18n="shopping_list">قائمة التسوق</a>
+  <a href="consultation.html" data-i18n="consultation">استشارات غذائية</a>
+  <a href="contact.html" data-i18n="contact">تواصل معنا</a>
+  <a href="reviews.html" data-i18n="reviews">الآراء</a>
+  <a href="services.html" data-i18n="services">خدمتنا</a>
+  <a href="settings.html" data-i18n="settings">الإعدادات</a>
+</div>
+
+<div class="lang">
+  <button onclick="setLang('ar')">العربية</button>
+  <button onclick="setLang('en')">English</button>
+</div>
+
+<div class="content" id="mainContent">
+  <h1 data-i18n="shopping_list">قائمة التسوق</h1>
+
+  <form id="addItemForm">
+    <input type="text" id="itemName" placeholder="اسم المنتج" required data-i18n-placeholder="item_name" />
+    <input type="text" id="itemQuantity" placeholder="الكمية" required data-i18n-placeholder="quantity" />
+    <input type="text" id="itemNotes" placeholder="ملاحظات (اختياري)" data-i18n-placeholder="notes" />
+    <button type="submit" data-i18n="add_item">أضف</button>
+  </form>
+
+  <table>
+    <thead>
+      <tr>
+        <th data-i18n="item_name">اسم المنتج</th>
+        <th data-i18n="quantity">الكمية</th>
+        <th data-i18n="notes">ملاحظات</th>
+        <th data-i18n="delete">حذف</th>
+      </tr>
+    </thead>
+    <tbody id="shoppingListBody">
+      <!-- العناصر تظهر هنا -->
+    </tbody>
+  </table>
+</div>
+
+<script>
+  const sidebar = document.getElementById("sidebar");
+  const mainContent = document.getElementById("mainContent");
+
+  function openNav() {
+    sidebar.classList.add("open");
+    mainContent.classList.add("shift");
+  }
+
+  function closeNav() {
+    sidebar.classList.remove("open");
+    mainContent.classList.remove("shift");
+  }
+
+  // الترجمات
+  const translations = {
+    ar: {
+      splash: "شاشة البداية",
+      register: "إنشاء حساب",
+      home: "الرئيسية",
+      about: "حول التطبيق",
+      recipes: "وصفات صحية",
+      ready_meals: "وجبات جاهزة",
+      subscriptions: "الاشتراك",
+      cart: "السلة",
+      calories: "حساب السعرات",
+      shopping_list: "قائمة التسوق",
+      consultation: "استشارات غذائية",
+      contact: "تواصل معنا",
+      reviews: "الآراء",
+      services: "خدمتنا",
+      settings: "الإعدادات",
+      item_name: "اسم المنتج",
+      quantity: "الكمية",
+      notes: "ملاحظات",
+      delete: "حذف",
+      add_item: "أضف",
+      item_name_placeholder: "اسم المنتج",
+      quantity_placeholder: "الكمية",
+      notes_placeholder: "ملاحظات (اختياري)"
+    },
+    en: {
+      splash: "Splash Screen",
+      register: "Create Account",
+      home: "Home",
+      about: "About App",
+      recipes: "Healthy Recipes",
+      ready_meals: "Ready Meals",
+      subscriptions: "Subscriptions",
+      cart: "Cart",
+      calories: "Calories Calculator",
+      shopping_list: "Shopping List",
+      consultation: "Diet Consultation",
+      contact: "Contact Us",
+      reviews: "Reviews",
+      services: "Our Services",
+      settings: "Settings",
+      item_name: "Item Name",
+      quantity: "Quantity",
+      notes: "Notes",
+      delete: "Delete",
+      add_item: "Add",
+      item_name_placeholder: "Item Name",
+      quantity_placeholder: "Quantity",
+      notes_placeholder: "Notes (optional)"
+    }
+  };
+
+  // تعيين اللغة وتحديث النصوص
+  function setLang(lang) {
+    document.documentElement.lang = lang;
+    document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+
+    // تحديث النصوص في عناصر data-i18n
+    document.querySelectorAll('[data-i18n]').forEach(el => {
+      const key = el.getAttribute('data-i18n');
+      if (translations[lang][key]) {
+        el.textContent = translations[lang][key];
+      }
+    });
+
+    // تحديث النصوص في عناصر placeholder
+    document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
+      const key = el.getAttribute('data-i18n-placeholder');
+      if (translations[lang][key + '_placeholder']) {
+        el.placeholder = translations[lang][key + '_placeholder'];
+      }
+    });
+
+    // إعادة تحميل القائمة لإظهار زر الحذف الصحيح
+    loadShoppingList();
+  }
+
+  // بيانات المنتجات الافتراضية (في حالة لا توجد بيانات مخزنة)
+  const defaultProducts = [
+    { name: "تفاح", quantity: "2 كجم", notes: "عضوي" },
+    { name: "خبز", quantity: "1 رغيف", notes: "" },
+    { name: "حليب", quantity: "2 لتر", notes: "بدون دسم" },
+    { name: "بيض", quantity: "12 حبة", notes: "" }
+  ];
+
+  // تحميل القائمة من localStorage أو تحميل المنتجات الافتراضية في البداية
+  function loadShoppingList() {
+    let list = JSON.parse(localStorage.getItem('shoppingList'));
+    if (!list || list.length === 0) {
+      list = defaultProducts;
+      localStorage.setItem('shoppingList', JSON.stringify(list));
+    }
+
+    const tbody = document.getElementById('shoppingListBody');
+    tbody.innerHTML = '';
+
+    list.forEach((item, index) => {
+      const tr = document.createElement('tr');
+      tr.innerHTML = `
+        <td>${item.name}</td>
+        <td>${item.quantity}</td>
+        <td>${item.notes || ''}</td>
+        <td><button class="delete-btn" onclick="deleteItem(${index})">${translations[document.documentElement.lang].delete}</button></td>
+      `;
+      tbody.appendChild(tr);
+    });
+  }
+
+  // إضافة عنصر جديد
+  document.getElementById('addItemForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+    const name = document.getElementById('itemName').value.trim();
+    const quantity = document.getElementById('itemQuantity').value.trim();
+    const notes = document.getElementById('itemNotes').value.trim();
+
+    if (!name || !quantity) return;
+
+    const list = JSON.parse(localStorage.getItem('shoppingList')) || [];
+    list.push({name, quantity, notes});
+    localStorage.setItem('shoppingList', JSON.stringify(list));
+
+    document.getElementById('addItemForm').reset();
+    loadShoppingList();
+  });
+
+  // حذف عنصر
+  function deleteItem(index) {
+    const list = JSON.parse(localStorage.getItem('shoppingList')) || [];
+    list.splice(index, 1);
+    localStorage.setItem('shoppingList', JSON.stringify(list));
+    loadShoppingList();
+  }
+
+  // فتح/غلق القائمة الجانبية
+  window.openNav = openNav;
+  window.closeNav = closeNav;
+  window.deleteItem = deleteItem;
+
+  // تحميل القائمة عند بداية الصفحة
+  loadShoppingList();
+  setLang('ar');
+</script>
+
+</body>
+</html>

@@ -1,0 +1,264 @@
+/* ===============================
+   Global Reset & Base
+================================ */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  min-height: 100%;
+}
+
+body {
+  font-family: 'Poppins', sans-serif;
+  background: linear-gradient(135deg, #B9FBC0, #C8B6FF);
+  position: relative;
+  overflow-x: hidden;
+}
+
+/* ===============================
+   Clouds Background
+================================ */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background:
+    url("images/cloud.png") no-repeat 5% 15%,
+    url("images/cloud.png") no-repeat 75% 25%,
+    url("images/cloud.png") no-repeat 40% 70%,
+    url("images/cloud.png") no-repeat 85% 80%;
+  background-size: 220px, 180px, 250px, 200px;
+  opacity: 0.15;
+  z-index: -1;
+  pointer-events: none;
+}
+
+/* ===============================
+   App Container
+================================ */
+.app {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+/* ===============================
+   Logo Area
+================================ */
+.logo-wrapper {
+  margin-bottom: 30px;
+  text-align: center;
+}
+
+.logo-wrapper img {
+  width: 140px;
+  max-width: 70%;
+  animation: floatLogo 4s ease-in-out infinite;
+}
+
+/* simple floating animation */
+@keyframes floatLogo {
+  0% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+  100% { transform: translateY(0); }
+}
+
+/* ===============================
+   Main Card (for pages content)
+================================ */
+.card {
+  background: rgba(255, 255, 255, 0.95);
+  width: 100%;
+  max-width: 420px;
+  padding: 30px 25px;
+  border-radius: 22px;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+  text-align: center;
+}
+
+/* ===============================
+   Headings & Text
+================================ */
+h1 {
+  color: #5a3ea0;
+  margin-bottom: 15px;
+}
+
+p {
+  color: #555;
+  line-height: 1.7;
+  margin-bottom: 20px;
+}
+
+/* ===============================
+   Buttons
+================================ */
+.btn {
+  background: #8A7FFF;
+  color: #fff;
+  border: none;
+  padding: 12px 22px;
+  border-radius: 25px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.3s;
+  margin: 6px;
+}
+
+.btn:hover {
+  background: #6A5CF7;
+  transform: translateY(-2px);
+}
+
+/* ===============================
+   Language Switcher
+================================ */
+.lang-switcher {
+  position: fixed;
+  top: 16px;
+  right: 16px;
+  z-index: 1000;
+}
+
+.lang-switcher button {
+  background: #8A7FFF;
+  color: #fff;
+  border: none;
+  padding: 7px 12px;
+  border-radius: 6px;
+  margin-left: 6px;
+  cursor: pointer;
+  font-size: 13px;
+}
+
+/* ===============================
+   Mobile Optimization
+================================ */
+@media (max-width: 480px) {
+  .card {
+    padding: 25px 18px;
+  }
+
+  h1 {
+    font-size: 1.3rem;
+  }
+
+  .logo-wrapper img {
+    width: 120px;
+  }
+}
+
+/* ===============================
+   Sidebar Styling
+================================ */
+.sidebar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 0; /* يبدأ مخفي */
+  height: 100%;
+  background: #7F67FF;
+  overflow-y: auto;      /* ✅ شريط تمرير عمودي */
+  overflow-x: hidden;    /* لا تمرير أفقي */
+  transition: 0.3s;
+  padding-top: 60px;
+  z-index: 1001;
+}
+
+/* عرض القائمة عند الفتح يجب أن يكون في الجافاسكريبت (مثلاً 260px) */
+
+/* تحسين شكل شريط التمرير */
+.sidebar::-webkit-scrollbar {
+  width: 6px;
+}
+.sidebar::-webkit-scrollbar-thumb {
+  background: #B9B0FF;
+  border-radius: 10px;
+}
+
+/* روابط القائمة */
+.sidebar a {
+  display: block;
+  color: white;
+  padding: 15px 30px;
+  text-decoration: none;
+  font-weight: 500;
+  transition: background 0.3s ease;
+  white-space: nowrap;
+}
+
+.sidebar a:hover {
+  background: #6A5CF7;
+}
+
+/* زر الإغلاق */
+.close-btn {
+  position: absolute;
+  top: 10px;
+  right: 18px;
+  font-size: 28px;
+  cursor: pointer;
+  color: #fff;
+}
+
+/* ===============================
+   Table Styling
+================================ */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 10px;
+  background: white;
+  border-radius: 10px;
+  overflow: hidden;
+  table-layout: fixed;
+}
+
+th, td {
+  padding: 12px;
+  border-bottom: 1px solid #ddd;
+  text-align: center;
+  word-wrap: break-word;
+  overflow-wrap: break-word;
+}
+
+th:nth-child(1), td:nth-child(1) {
+  width: 25%; /* اسم الوجبة */
+}
+th:nth-child(2), td:nth-child(2) {
+  width: 10%; /* السعرات */
+}
+th:nth-child(3), td:nth-child(3) {
+  width: 15%; /* السعر */
+}
+th:nth-child(4), td:nth-child(4) {
+  width: 10%; /* الكمية */
+}
+th:nth-child(5), td:nth-child(5) {
+  width: 20%; /* الإجمالي */
+}
+th:nth-child(6), td:nth-child(6) {
+  width: 10%; /* حذف */
+}
+.sidebar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 0;
+  height: 100%;
+  background: #7F67FF;
+  overflow-x: hidden;
+  overflow-y: auto; /* للسماح بالتمرير إذا زاد المحتوى */
+  transition: width 0.3s ease;
+  padding-top: 60px;
+  z-index: 1002;
+  box-sizing: border-box; /* لمنع تجاوز المحتوى */
+  /* أزل أي padding أو margin غير ضرورية تؤثر على العرض */
+}

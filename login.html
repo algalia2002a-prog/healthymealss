@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title data-i18n="create_account">إنشاء حساب</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet" />
+
+<style>
+/* نفس ستايل الصفحة السابقة مع تعديل بسيط */
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: 'Poppins', sans-serif;
+  background: linear-gradient(140deg, #B9FBC0, #C8B6FF);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+  direction: rtl;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background:
+    url("cloud.png") no-repeat 10% 20%,
+    url("cloud.png") no-repeat 80% 25%,
+    url("cloud.png") no-repeat 30% 75%,
+    url("cloud.png") no-repeat 70% 85%;
+  background-size: 220px, 180px, 260px, 200px;
+  opacity: 0.65;
+  z-index: -1;
+}
+
+.sidebar-toggle {
+  position: fixed;
+  top: 16px;
+  left: 16px;
+  background: #8A7FFF;
+  color: #fff;
+  border: none;
+  padding: 10px 14px;
+  border-radius: 8px;
+  cursor: pointer;
+  z-index: 1003;
+  transition: background 0.3s;
+}
+.sidebar-toggle:hover {
+  background: #6A5CF7;
+}
+
+.sidebar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 0;
+  height: 100%;
+  background: #7F67FF;
+  overflow-x: hidden;
+  overflow-y: auto; /* للسماح بالتمرير لو القائمة طويلة */
+  transition: width 0.3s ease;
+  padding-top: 60px;
+  z-index: 1001;
+  box-sizing: border-box;
+}
+
+.sidebar.open {
+  width: 260px;
+}
+
+.sidebar a {
+  display: block;
+  padding: 15px 30px;
+  color: #fff;
+  text-decoration: none;
+  font-size: 17px;
+  transition: background 0.3s;
+}
+
+.sidebar a:hover {
+  background: #6A5CF7;
+}
+
+.close-btn {
+  position: absolute;
+  top: 10px;
+  right: 18px;
+  font-size: 28px;
+  cursor: pointer;
+  color: #fff;
+  user-select: none;
+}
+
+.lang {
+  position: fixed;
+  top: 16px;
+  right: 16px;
+  z-index: 1002;
+}
+
+.lang button {
+  background: #8A7FFF;
+  border: none;
+  color: #fff;
+  padding: 8px 14px;
+  border-radius: 6px;
+  margin-left: 6px;
+  cursor: pointer;
+}
+
+.container {
+  background: rgba(255, 255, 255, 0.95);
+  padding: 40px 30px;
+  border-radius: 28px;
+  width: 90%;
+  max-width: 420px;
+  box-shadow: 0 0 30px rgba(0, 0, 0, 0.15);
+  animation: fadeIn 1.2s ease;
+  box-sizing: border-box;
+}
+
+h1 {
+  color: #5a3ea0;
+  margin-bottom: 20px;
+  text-align: center;
+}
+
+form {
+  display: flex;
+  flex-direction: column;
+}
+
+label {
+  margin-bottom: 6px;
+  color: #4b338f;
+  font-weight: 600;
+}
+
+input[type="text"],
+input[type="email"],
+input[type="password"] {
+  padding: 12px 15px;
+  margin-bottom: 20px;
+  border: 1.5px solid #8A7FFF;
+  border-radius: 22px;
+  font-size: 1rem;
+  outline: none;
+  transition: border-color 0.3s;
+}
+
+input[type="text"]:focus,
+input[type="email"]:focus,
+input[type="password"]:focus {
+  border-color: #6A5CF7;
+}
+
+button.submit-btn {
+  background: #8A7FFF;
+  color: white;
+  border: none;
+  padding: 14px;
+  border-radius: 22px;
+  font-weight: 700;
+  cursor: pointer;
+  font-size: 1.1rem;
+}
+
+button.submit-btn:hover {
+  background: #6A5CF7;
+}
+
+.success-msg {
+  background-color: #c8f7c5;
+  color: #27632a;
+  border: 1.5px solid #38b000;
+  padding: 12px 18px;
+  margin-top: 15px;
+  border-radius: 20px;
+  font-weight: 600;
+  display: none;
+  text-align: center;
+}
+
+/* ===== أنيميشن ===== */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px)
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0)
+  }
+}
+</style>
+</head>
+
+<body>
+
+<!-- زر القائمة -->
+<button class="sidebar-toggle" onclick="openNav()">☰</button>
+
+<!-- القائمة الجانبية -->
+<div class="sidebar" id="sidebar">
+  <span class="close-btn" onclick="closeNav()">&times;</span>
+  <a href="index.html" data-i18n="splash">شاشة البداية</a>
+  <a href="register.html" data-i18n="register">إنشاء حساب</a>
+  <a href="home.html" data-i18n="home">الرئيسية</a>
+  <a href="about.html" data-i18n="about">حول التطبيق</a>
+  <a href="recipes.html" data-i18n="recipes">وصفات صحية</a>
+  <a href="ready-meals.html" data-i18n="ready_meals">وجبات جاهزة</a>
+  <a href="subscriptions.html" data-i18n="subscriptions">الاشتراك</a>
+  <a href="cart.html" data-i18n="cart">السلة</a>
+  <a href="calories.html" data-i18n="calories">حساب السعرات</a>
+  <a href="shopping-list.html" data-i18n="shopping_list">قائمة التسوق</a>
+  <a href="consultation.html" data-i18n="consultation">استشارات غذائية</a>
+  <a href="contact.html" data-i18n="contact">تواصل معنا</a>
+  <a href="reviews.html" data-i18n="reviews">الآراء</a>
+  <a href="services.html" data-i18n="services">خدمتنا</a>
+  <a href="settings.html" data-i18n="settings">الإعدادات</a>
+</div>
+
+<!-- زر اللغة -->
+<div class="lang">
+  <button onclick="setLang('ar')">العربية</button>
+  <button onclick="setLang('en')">English</button>
+</div>
+
+<div class="container">
+  <h1 data-i18n="create_account">إنشاء حساب</h1>
+
+  <form id="registerForm">
+    <label for="name" data-i18n="name_label">الاسم الكامل</label>
+    <input type="text" id="name" name="name" required placeholder="" />
+
+    <label for="email" data-i18n="email_label">البريد الإلكتروني</label>
+    <input type="email" id="email" name="email" required placeholder="" />
+
+    <label for="password" data-i18n="password_label">كلمة المرور</label>
+    <input type="password" id="password" name="password" required placeholder="" />
+
+    <button type="submit" class="submit-btn" data-i18n="submit">إنشاء الحساب</button>
+  </form>
+
+  <div class="success-msg" id="successMsg" data-i18n="success_msg">تم التسجيل بنجاح!</div>
+</div>
+
+<script>
+function openNav() {
+  document.getElementById("sidebar").classList.add("open");
+}
+function closeNav() {
+  document.getElementById("sidebar").classList.remove("open");
+}
+
+const translations = {
+  ar: {
+    app_name: "الحياة الصحية",
+    splash: "شاشة البداية",
+    register: "إنشاء حساب",
+    home: "الرئيسية",
+    about: "حول التطبيق",
+    recipes: "وصفات صحية",
+    ready_meals: "وجبات جاهزة",
+    subscriptions: "الاشتراك",
+    cart: "السلة",
+    calories: "حساب السعرات",
+    shopping_list: "قائمة التسوق",
+    consultation: "استشارات غذائية",
+    contact: "تواصل معنا",
+    reviews: "الآراء",
+    services: "خدمتنا",
+    settings: "الإعدادات",
+
+    create_account: "إنشاء حساب",
+    name_label: "الاسم الكامل",
+    email_label: "البريد الإلكتروني",
+    password_label: "كلمة المرور",
+    submit: "إنشاء الحساب",
+    success_msg: "تم التسجيل بنجاح!",
+  },
+  en: {
+    app_name: "Healthy Life",
+    splash: "Splash Screen",
+    register: "Register",
+    home: "Home",
+    about: "About App",
+    recipes: "Healthy Recipes",
+    ready_meals: "Ready Meals",
+    subscriptions: "Subscriptions",
+    cart: "Cart",
+    calories: "Calories Calculator",
+    shopping_list: "Shopping List",
+    consultation: "Nutrition Consultation",
+    contact: "Contact Us",
+    reviews: "Reviews",
+    services: "Our Services",
+    settings: "Settings",
+
+    create_account: "Create Account",
+    name_label: "Full Name",
+    email_label: "Email",
+    password_label: "Password",
+    submit: "Create Account",
+    success_msg: "Registration successful!",
+  },
+};
+
+function setLang(lang) {
+  document.documentElement.lang = lang;
+  document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
+
+  document.querySelectorAll("[data-i18n]").forEach((el) => {
+    el.textContent = translations[lang][el.dataset.i18n];
+  });
+
+  // تحديث placeholders
+  if (lang === "ar") {
+    document.getElementById("name").placeholder = "أدخل اسمك الكامل";
+    document.getElementById("email").placeholder = "example@mail.com";
+    document.getElementById("password").placeholder = "••••••••";
+  } else {
+    document.getElementById("name").placeholder = "Enter your full name";
+    document.getElementById("email").placeholder = "example@mail.com";
+    document.getElementById("password").placeholder = "••••••••";
+  }
+}
+
+setLang("ar");
+
+// التعامل مع الفورم
+const form = document.getElementById("registerForm");
+const successMsg = document.getElementById("successMsg");
+
+form.addEventListener("submit", function (e) {
+  e.preventDefault();
+
+  if (
+    form.name.value.trim() === "" ||
+    form.email.value.trim() === "" ||
+    form.password.value.trim() === ""
+  ) {
+    alert("يرجى ملء جميع الحقول.");
+    return;
+  }
+
+  // إظهار رسالة النجاح
+  successMsg.style.display = "block";
+
+  // إعادة تعيين الفورم
+  form.reset();
+
+  // بعد ثانيتين الانتقال إلى الصفحة الرئيسية
+  setTimeout(() => {
+    window.location.href = "home.html";
+  }, 2000);
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,630 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title data-i18n="healthy_recipes">وصفات صحية</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet" />
+
+<style>
+  /* ===== الأساس ===== */
+  body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(140deg, #B9FBC0, #C8B6FF);
+    overflow-x: hidden;
+  }
+
+  /* ===== الغيوم في الخلفية ===== */
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background:
+      url("cloud.png") no-repeat 10% 20%,
+      url("cloud.png") no-repeat 80% 25%,
+      url("cloud.png") no-repeat 30% 75%,
+      url("cloud.png") no-repeat 70% 85%;
+    background-size: 220px, 180px, 260px, 200px;
+    opacity: 0.65;
+    z-index: -1;
+  }
+
+  /* ===== القائمة الجانبية ===== */
+  .sidebar-toggle {
+    position: fixed;
+    top: 16px;
+    left: 16px;
+    background: #8A7FFF;
+    color: #fff;
+    border: none;
+    padding: 10px 14px;
+    border-radius: 8px;
+    cursor: pointer;
+    z-index: 1003;
+  }
+
+  .sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 0;
+    height: 100%;
+    background: #7F67FF;
+    overflow-x: hidden;
+    transition: 0.3s;
+    padding-top: 60px;
+    z-index: 1001;
+  }
+  .sidebar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 0;
+  height: 100%;
+  background: #7F67FF;
+  overflow-x: hidden;
+  overflow-y: auto; /* للسماح بالتمرير لو القائمة طويلة */
+  transition: width 0.3s ease;
+  padding-top: 60px;
+  z-index: 1001;
+  box-sizing: border-box;
+}
+
+  .sidebar a {
+    display: block;
+    padding: 15px 30px;
+    color: #fff;
+    text-decoration: none;
+    font-size: 17px;
+  }
+
+  .sidebar a:hover {
+    background: #6A5CF7;
+  }
+
+  .close-btn {
+    position: absolute;
+    top: 10px;
+    right: 18px;
+    font-size: 28px;
+    cursor: pointer;
+    color: #fff;
+  }
+
+  /* ===== زر اختيار اللغة ===== */
+  .lang {
+    position: fixed;
+    top: 16px;
+    right: 16px;
+    z-index: 1002;
+  }
+
+  .lang button {
+    background: #8A7FFF;
+    border: none;
+    color: #fff;
+    padding: 8px 14px;
+    border-radius: 6px;
+    margin-left: 6px;
+    cursor: pointer;
+  }
+
+  /* ===== المحتوى الرئيسي ===== */
+  .container {
+    max-width: 900px;
+    margin: 100px auto 50px;
+    padding: 0 20px;
+  }
+
+  h1 {
+    text-align: center;
+    color: #5a3ea0;
+    margin-bottom: 40px;
+  }
+
+  /* ===== أزرار الوصفات ===== */
+  .recipe-button {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    width: 100%;
+    background: #8A7FFF;
+    color: white;
+    border: none;
+    padding: 14px 20px;
+    border-radius: 12px;
+    margin-bottom: 20px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    cursor: pointer;
+    gap: 15px;
+    transition: background 0.3s ease;
+  }
+  .recipe-button:hover {
+    background: #6A5CF7;
+  }
+  .recipe-button img {
+    width: 50px;
+    height: 50px;
+    border-radius: 10px;
+    object-fit: cover;
+  }
+
+  /* ===== مودال الوصفة ===== */
+  .modal {
+    display: none; /* مخفي */
+    position: fixed;
+    z-index: 1100;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    overflow-y: auto;
+    background-color: rgba(0,0,0,0.6);
+    padding: 40px 20px;
+    box-sizing: border-box;
+  }
+  .modal-content {
+    background: #fff;
+    max-width: 600px;
+    margin: auto;
+    border-radius: 20px;
+    padding: 30px 30px 40px;
+    position: relative;
+    color: #333;
+  }
+  .modal-content h2 {
+    margin-top: 0;
+    color: #5a3ea0;
+  }
+  .modal-content img {
+    width: 100%;
+    max-height: 250px;
+    border-radius: 16px;
+    object-fit: cover;
+    margin-bottom: 20px;
+  }
+  .modal-content h3 {
+    margin: 20px 0 8px;
+    color: #8A7FFF;
+  }
+  .modal-content p {
+    margin: 6px 0;
+    line-height: 1.5;
+  }
+  .close-modal {
+    position: absolute;
+    top: 15px;
+    right: 20px;
+    font-size: 28px;
+    font-weight: 700;
+    color: #8A7FFF;
+    cursor: pointer;
+  }
+
+  /* ===== تقسيم الوصفات حسب الوجبات ===== */
+  section {
+    margin-bottom: 60px;
+  }
+  section h2 {
+    border-bottom: 3px solid #8A7FFF;
+    color: #4b338f;
+    padding-bottom: 6px;
+    margin-bottom: 30px;
+    font-size: 1.5rem;
+  }
+</style>
+</head>
+<body>
+
+<!-- زر القائمة الجانبية -->
+<button class="sidebar-toggle" onclick="openNav()">☰</button>
+
+<!-- القائمة الجانبية -->
+<div class="sidebar" id="sidebar">
+  <span class="close-btn" onclick="closeNav()">&times;</span>
+  <a href="index.html" data-i18n="splash">شاشة البداية</a>
+  <a href="register.html" data-i18n="register">إنشاء حساب</a>
+  <a href="home.html" data-i18n="home">الرئيسية</a>
+  <a href="about.html" data-i18n="about">حول التطبيق</a>
+  <a href="recipes.html" data-i18n="recipes">وصفات صحية</a>
+  <a href="ready-meals.html" data-i18n="ready_meals">وجبات جاهزة</a>
+  <a href="subscriptions.html" data-i18n="subscriptions">الاشتراك</a>
+  <a href="cart.html" data-i18n="cart">السلة</a>
+  <a href="calories.html" data-i18n="calories">حساب السعرات</a>
+  <a href="shopping-list.html" data-i18n="shopping_list">قائمة التسوق</a>
+  <a href="consultation.html" data-i18n="consultation">استشارات غذائية</a>
+  <a href="contact.html" data-i18n="contact">تواصل معنا</a>
+  <a href="reviews.html" data-i18n="reviews">الآراء</a>
+  <a href="services.html" data-i18n="services">خدمتنا</a>
+  <a href="settings.html" data-i18n="settings">الإعدادات</a>
+</div>
+
+<!-- زر اختيار اللغة -->
+<div class="lang">
+  <button onclick="setLang('ar')">العربية</button>
+  <button onclick="setLang('en')">English</button>
+</div>
+
+<div class="container">
+  <h1 data-i18n="healthy_recipes">وصفات صحية</h1>
+
+  <!-- الفطور -->
+  <section>
+    <h2 data-i18n="breakfast">🍳 الفطور</h2>
+    <button class="recipe-button" id="btn-oatmeal-pancake" onclick="openModal('oatmeal-pancake')">
+      <img src="شوفان.jpg" alt="فطيرة الشوفان بالموز والبيض" />
+      <!-- العنوان يتغير بواسطة JS -->
+    </button>
+
+    <button class="recipe-button" id="btn-peanut-butter-toast" onclick="openModal('peanut-butter-toast')">
+      <img src="موز.jpg" alt="توست أسمر بزبدة الفول السوداني والموز" />
+    </button>
+  </section>
+
+  <!-- الغداء -->
+  <section>
+    <h2 data-i18n="lunch">🍛 الغداء</h2>
+    <button class="recipe-button" id="btn-fish-kofta" onclick="openModal('fish-kofta')">
+      <img src="سمك.jpg" alt="كفتة سمك بالفرن مع بطاطس حلوة" />
+    </button>
+
+    <button class="recipe-button" id="btn-whole-wheat-pasta" onclick="openModal('whole-wheat-pasta')">
+      <img src="مكرونة.jpg" alt="مكرونة قمح كامل بالخضار وصوص الطماطم" />
+    </button>
+  </section>
+
+  <!-- العشاء -->
+  <section>
+    <h2 data-i18n="dinner">🍽️ العشاء</h2>
+    <button class="recipe-button" id="btn-boiled-eggs-hummus" onclick="openModal('boiled-eggs-hummus')">
+      <img src="حمص.jpg" alt="بيض مسلوق مع حمص مهروس وخضار" />
+    </button>
+
+    <button class="recipe-button" id="btn-cheese-sandwich" onclick="openModal('cheese-sandwich')">
+      <img src="جبن.jpg" alt="ساندويتش جبن قريش مع خضار" />
+    </button>
+  </section>
+
+  <!-- الحلويات الصحية -->
+  <section>
+    <h2 data-i18n="healthy_desserts">🍰 الحلويات الصحية</h2>
+    <button class="recipe-button" id="btn-baked-apple" onclick="openModal('baked-apple')">
+      <img src="تفاح.jpg" alt="تفاح بالقرفة في الفرن" />
+    </button>
+
+    <button class="recipe-button" id="btn-energy-balls" onclick="openModal('energy-balls')">
+      <img src="كرات.jpg" alt="كرات طاقة بالشوفان وزبدة الفول" />
+    </button>
+  </section>
+</div>
+
+<!-- مودال الوصفات -->
+<div id="modal" class="modal" onclick="closeModal(event)">
+  <div class="modal-content" onclick="event.stopPropagation()">
+    <span class="close-modal" onclick="closeModal()">&times;</span>
+    <h2 id="modal-title"></h2>
+    <img id="modal-img" src="" alt="" />
+    <h3 data-i18n="ingredients">المكونات:</h3>
+    <p id="modal-ingredients"></p>
+    <h3 data-i18n="method">طريقة التحضير:</h3>
+    <p id="modal-method"></p>
+  </div>
+</div>
+
+<script>
+  // فتح وإغلاق القائمة الجانبية
+  function openNav() {
+    document.getElementById("sidebar").style.width = "260px";
+  }
+  function closeNav() {
+    document.getElementById("sidebar").style.width = "0";
+  }
+
+  // بيانات الوصفات
+  const recipes = {
+    "oatmeal-pancake": {
+      title_ar: "فطيرة الشوفان بالموز والبيض",
+      title_en: "Oatmeal Pancake with Banana and Egg",
+      img: "شوفان.jpg",
+      ingredients_ar: `½ كوب شوفان مطحون<br>
+      1 موزة ناضجة<br>
+      1 بيضة<br>
+      ½ ملعقة صغيرة قرفة<br>
+      رشة فانيليا`,
+      ingredients_en: `½ cup ground oats<br>
+      1 ripe banana<br>
+      1 egg<br>
+      ½ tsp cinnamon<br>
+      A pinch of vanilla`,
+      method_ar: `اهرسي الموز جيدًا.<br>
+      أضيفي البيضة والشوفان والقرفة والفانيليا وامزجي.<br>
+      سخني مقلاة غير لاصقة وادهنيها قليلًا.<br>
+      اسكبي الخليط واطهي على نار هادئة حتى يتحمر الوجهين.<br>
+      تُقدّم مع فواكه طازجة أو ملعقة عسل.`,
+      method_en: `Mash the banana well.<br>
+      Add egg, oats, cinnamon, and vanilla, then mix.<br>
+      Heat a non-stick pan and grease lightly.<br>
+      Pour the mixture and cook on low heat until both sides are golden.<br>
+      Serve with fresh fruits or a spoon of honey.`
+    },
+
+    "peanut-butter-toast": {
+      title_ar: "توست أسمر بزبدة الفول السوداني والموز",
+      title_en: "Whole Wheat Toast with Peanut Butter and Banana",
+      img: "موز.jpg",
+      ingredients_ar: `1–2 شريحة توست أسمر<br>
+      1 ملعقة كبيرة زبدة فول سوداني طبيعية<br>
+      ½ موزة مقطعة<br>
+      رشة قرفة`,
+      ingredients_en: `1–2 slices whole wheat toast<br>
+      1 tbsp natural peanut butter<br>
+      ½ banana sliced<br>
+      A pinch of cinnamon`,
+      method_ar: `حمّصي التوست.<br>
+      ادهنيه بزبدة الفول السوداني.<br>
+      أضيفي شرائح الموز ورشة قرفة.<br>
+      يُقدّم فورًا.`,
+      method_en: `Toast the bread.<br>
+      Spread peanut butter.<br>
+      Add banana slices and sprinkle cinnamon.<br>
+      Serve immediately.`
+    },
+
+    "fish-kofta": {
+      title_ar: "كفتة سمك بالفرن مع بطاطس حلوة",
+      title_en: "Baked Fish Kofta with Sweet Potatoes",
+      img: "سمك.jpg",
+      ingredients_ar: `300 غ فيليه سمك أبيض مفروم<br>
+      بصلة صغيرة مفرومة<br>
+      ثوم مهروس<br>
+      بقدونس<br>
+      ملح وفلفل وكمون<br>
+      بطاطس حلوة مقطعة شرائح`,
+      ingredients_en: `300g minced white fish fillet<br>
+      1 small chopped onion<br>
+      Mashed garlic<br>
+      Parsley<br>
+      Salt, pepper, and cumin<br>
+      Sliced sweet potatoes`,
+      method_ar: `اخلطي السمك مع البصل والثوم والتوابل والبقدونس.<br>
+      شكّلي كفتة صغيرة.<br>
+      رتبيها في صينية مع البطاطس.<br>
+      رشي زيت زيتون خفيف.<br>
+      اخبزي في فرن 180° لمدة 25–30 دقيقة.`,
+      method_en: `Mix fish with onion, garlic, spices, and parsley.<br>
+      Shape into small koftas.<br>
+      Arrange on a tray with sweet potatoes.<br>
+      Drizzle with olive oil.<br>
+      Bake at 180°C for 25–30 mins.`
+    },
+
+    "whole-wheat-pasta": {
+      title_ar: "مكرونة قمح كامل بالخضار وصوص الطماطم",
+      title_en: "Whole Wheat Pasta with Vegetables and Tomato Sauce",
+      img: "مكرونة.jpg",
+      ingredients_ar: `كوب مكرونة قمح كامل<br>
+      كوسة، فلفل رومي، جزر<br>
+      كوب صلصة طماطم طبيعية<br>
+      ثوم، ريحان<br>
+      ملعقة زيت زيتون`,
+      ingredients_en: `1 cup whole wheat pasta<br>
+      Zucchini, bell pepper, carrot<br>
+      1 cup natural tomato sauce<br>
+      Garlic, basil<br>
+      1 tbsp olive oil`,
+      method_ar: `اسلقي المكرونة حسب التعليمات.<br>
+      شوّحي الخضار بالزيت والثوم.<br>
+      أضيفي صلصة الطماطم والتوابل.<br>
+      اخلطي المكرونة مع الصوص وقدّميها ساخنة.`,
+      method_en: `Cook pasta as per instructions.<br>
+      Sauté vegetables with oil and garlic.<br>
+      Add tomato sauce and spices.<br>
+      Mix pasta with sauce and serve hot.`
+    },
+
+    "boiled-eggs-hummus": {
+      title_ar: "بيض مسلوق مع حمص مهروس وخضار",
+      title_en: "Boiled Eggs with Mashed Hummus and Vegetables",
+      img: "حمص.jpg",
+      ingredients_ar: `2 بيض مسلوق<br>
+      ½ كوب حمص مسلوق<br>
+      عصير ليمون<br>
+      ثوم<br>
+      خيار وطماطم`,
+      ingredients_en: `2 boiled eggs<br>
+      ½ cup cooked chickpeas<br>
+      Lemon juice<br>
+      Garlic<br>
+      Cucumber and tomato`,
+      method_ar: `اهرسي الحمص مع الليمون والثوم ورشة ملح.<br>
+      قطعي البيض.<br>
+      قدّميه مع الخضار الطازجة.`,
+      method_en: `Mash chickpeas with lemon, garlic, and salt.<br>
+      Slice eggs.<br>
+      Serve with fresh vegetables.`
+    },
+
+    "cheese-sandwich": {
+      title_ar: "ساندويتش جبن قريش مع خضار",
+      title_en: "Cottage Cheese Sandwich with Vegetables",
+      img: "جبن.jpg",
+      ingredients_ar: `خبز أسمر<br>
+      جبن قريش<br>
+      خس، طماطم، خيار<br>
+      رشة فلفل أسود`,
+      ingredients_en: `Whole wheat bread<br>
+      Cottage cheese<br>
+      Lettuce, tomato, cucumber<br>
+      A pinch of black pepper`,
+      method_ar: `ادهني الخبز بالجبن.<br>
+      أضيفي الخضار والتوابل.<br>
+      يُؤكل كوجبة خفيفة ومشبعة.`,
+      method_en: `Spread cheese on bread.<br>
+      Add vegetables and spices.<br>
+      Eat as a light, filling meal.`
+    },
+
+    "baked-apple": {
+      title_ar: "تفاح بالقرفة في الفرن",
+      title_en: "Baked Apple with Cinnamon",
+      img: "تفاح.jpg",
+      ingredients_ar: `1 تفاحة مقطعة<br>
+      ½ ملعقة قرفة<br>
+      1 ملعقة عسل`,
+      ingredients_en: `1 apple sliced<br>
+      ½ tsp cinnamon<br>
+      1 tbsp honey`,
+      method_ar: `ضعي التفاح في صحن فرن.<br>
+      أضيفي القرفة والعسل.<br>
+      اخبيزي 15–20 دقيقة حتى يطرى.`,
+      method_en: `Place apple slices in baking dish.<br>
+      Add cinnamon and honey.<br>
+      Bake for 15–20 mins until soft.`
+    },
+
+    "energy-balls": {
+      title_ar: "كرات طاقة بالشوفان وزبدة الفول",
+      title_en: "Oatmeal Energy Balls with Peanut Butter",
+      img: "كرات.jpg",
+      ingredients_ar: `1 كوب شوفان<br>
+      2 ملعقة زبدة فول سوداني<br>
+      1 ملعقة عسل<br>
+      رشة قرفة`,
+      ingredients_en: `1 cup oats<br>
+      2 tbsp peanut butter<br>
+      1 tbsp honey<br>
+      A pinch of cinnamon`,
+      method_ar: `اخلطي جميع المكونات.<br>
+      شكّلي كرات صغيرة.<br>
+      ضعيها بالثلاجة 30 دقيقة قبل التقديم.`,
+      method_en: `Mix all ingredients.<br>
+      Shape into small balls.<br>
+      Refrigerate 30 mins before serving.`
+    }
+  };
+
+  // تحديث عناوين أزرار الوصفات حسب اللغة الحالية
+  function updateRecipeButtons() {
+    const lang = document.documentElement.lang || "ar";
+    for (const key in recipes) {
+      const btn = document.getElementById("btn-" + key);
+      if (btn) {
+        btn.querySelector("img").alt = lang === "ar" ? recipes[key].title_ar : recipes[key].title_en;
+        btn.childNodes.forEach(node => {
+          if (node.nodeType === 3) node.remove(); // إزالة نص قديم إذا موجود
+        });
+        // إضافة عنوان جديد كنص بعد الصورة
+        const titleText = document.createTextNode(lang === "ar" ? recipes[key].title_ar : recipes[key].title_en);
+        btn.appendChild(titleText);
+      }
+    }
+  }
+
+  // فتح مودال الوصفة
+  function openModal(key) {
+    const lang = document.documentElement.lang || "ar";
+    const recipe = recipes[key];
+    if (!recipe) return;
+
+    document.getElementById("modal-title").textContent = lang === "ar" ? recipe.title_ar : recipe.title_en;
+    document.getElementById("modal-img").src = recipe.img;
+    document.getElementById("modal-img").alt = lang === "ar" ? recipe.title_ar : recipe.title_en;
+    document.getElementById("modal-ingredients").innerHTML = lang === "ar" ? recipe.ingredients_ar : recipe.ingredients_en;
+    document.getElementById("modal-method").innerHTML = lang === "ar" ? recipe.method_ar : recipe.method_en;
+
+    document.getElementById("modal").style.display = "block";
+  }
+
+  // إغلاق المودال
+  function closeModal(e) {
+    if (!e || e.target === e.currentTarget || e === 'close') {
+      document.getElementById("modal").style.display = "none";
+    }
+  }
+
+  // ترجمة الصفحة وتحديث الأزرار أيضاً
+  const t = {
+    ar: {
+      healthy_recipes: "وصفات صحية",
+      splash: "شاشة البداية",
+      register: "إنشاء حساب",
+      home: "الرئيسية",
+      about: "حول التطبيق",
+      recipes: "وصفات صحية",
+      ready_meals: "وجبات جاهزة",
+      subscriptions: "الاشتراك",
+      cart: "السلة",
+      calories: "حساب السعرات",
+      shopping_list: "قائمة التسوق",
+      consultation: "استشارات غذائية",
+      contact: "تواصل معنا",
+      reviews: "الآراء",
+      services: "خدمتنا",
+      settings: "الإعدادات",
+      breakfast: "🍳 الفطور",
+      lunch: "🍛 الغداء",
+      dinner: "🍽️ العشاء",
+      healthy_desserts: "🍰 الحلويات الصحية",
+      ingredients: "المكونات:",
+      method: "طريقة التحضير:"
+    },
+    en: {
+      healthy_recipes: "Healthy Recipes",
+      splash: "Splash Screen",
+      register: "Create Account",
+      home: "Home",
+      about: "About App",
+      recipes: "Healthy Recipes",
+      ready_meals: "Ready Meals",
+      subscriptions: "Subscriptions",
+      cart: "Cart",
+      calories: "Calories Calculator",
+      shopping_list: "Shopping List",
+      consultation: "Nutrition Consultation",
+      contact: "Contact Us",
+      reviews: "Reviews",
+      services: "Our Services",
+      settings: "Settings",
+      breakfast: "🍳 Breakfast",
+      lunch: "🍛 Lunch",
+      dinner: "🍽️ Dinner",
+      healthy_desserts: "🍰 Healthy Desserts",
+      ingredients: "Ingredients:",
+      method: "Method:"
+    }
+  };
+
+  function setLang(l) {
+    document.documentElement.lang = l;
+    document.documentElement.dir = l === "ar" ? "rtl" : "ltr";
+
+    document.querySelectorAll("[data-i18n]").forEach((e) => {
+      e.textContent = t[l][e.dataset.i18n];
+    });
+
+    updateRecipeButtons();
+
+    // لو المودال مفتوح حدث محتواه للغة الجديدة
+    const modal = document.getElementById("modal");
+    if (modal.style.display === "block") {
+      const title = document.getElementById("modal-title").textContent;
+      // نبحث الوصفة المفتوحة حالياً من خلال العناوين
+      for (const key in recipes) {
+        if (recipes[key].title_ar === title || recipes[key].title_en === title) {
+          openModal(key);
+          break;
+        }
+      }
+    }
+  }
+
+  // الإعداد الافتراضي للغة العربية
+  setLang("ar");
+</script>
+
+</body>
+</html>   
